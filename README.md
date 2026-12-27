@@ -3,3 +3,4 @@
 Vercel env: BACKEND_URL and NEXT_PUBLIC_GOOGLE_CLIENT_ID, then redeploy.
 Google Cloud: add your site URL to the OAuth client's Authorized JavaScript origins.
 Backend contract: API.md.
+Optional env: NEXT_PUBLIC_SITE_URL (set to https://www.unifymlp.com.ng once that domain is live).

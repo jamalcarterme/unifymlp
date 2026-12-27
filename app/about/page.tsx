@@ -1,2 +1,3 @@
-import { Page } from '@/components/Site';
-export default function About(){return <Page><section className="max-w-2xl py-16"><h1 className="mb-4 text-5xl font-black">Where learning meets music.</h1><p className="text-lg text-mute">UNIFY MLP is a music learning platform designed mainly for university students. It turns your own study materials into songs, checks what you understood with quizzes and tracks your progress by course.</p></section></Page>}
+export const metadata = { title: 'About', description: 'A music learning platform for university students.' };
+import { Page, PageHero, How, Features } from '@/components/Site';
+export default function P(){return <Page><PageHero title="Where learning meets music" sub="A music learning platform designed mainly for university students."/><How/><Features/></Page>}

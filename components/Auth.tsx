@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 import Script from 'next/script';
+import Preview from './Preview';
 import { Reveal } from './Motion';
 import { api, send, EP } from '@/lib/api';
 
@@ -24,12 +25,14 @@ export default function Auth({ mode }: { mode: 'login' | 'register' }) {
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true); setErr('');
     try {
-      await api(EP[mode], { method: 'POST', body: JSON.stringify(Object.fromEntries(Array.from(new FormData(e.currentTarget).entries()))) });
-      router.push(reg ? '/onboarding' : '/dashboard');
+      const r = await api(EP[mode], { method: 'POST', body: JSON.stringify(Object.fromEntries(Array.from(new FormData(e.currentTarget).entries()))) });
+      router.push(r.user?.role === 'admin' ? '/admin' : reg ? '/onboarding' : '/dashboard');
     } catch (x: any) { setErr(x.message); } finally { setBusy(false); }
   }
   return (
-    <main className="min-h-screen bg-gradient-to-b from-indigo to-black px-5 py-10">
+    <main className="grid min-h-screen lg:grid-cols-2">
+      <aside className="dark-hero hidden flex-col justify-center gap-8 p-12 lg:flex"><h2 className="text-4xl font-black">Your notes, ready to play.</h2><Preview /></aside>
+      <div className="bg-gradient-to-b from-indigo to-black px-5 py-10">
       <Reveal><form onSubmit={submit} className="mx-auto max-w-sm space-y-4">
         <img src="/logo.png" alt="UNIFY MLP" className="mx-auto w-64 rounded-xl bg-white p-3" />
         <h1 className="text-center text-4xl font-extrabold">{reg ? 'Sign up to start learning' : 'Log in to UNIFY'}</h1>
@@ -44,6 +47,7 @@ export default function Auth({ mode }: { mode: 'login' | 'register' }) {
         <p className="text-center text-mute">{reg ? 'Have an account? ' : 'New here? '}
           <Link className="text-white underline" href={reg ? '/login' : '/register'}>{reg ? 'Log in' : 'Sign up'}</Link></p>
       </form></Reveal>
+    </div>
     </main>
   );
 }

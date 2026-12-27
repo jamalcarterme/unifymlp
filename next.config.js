@@ -1,1 +1,2 @@
-module.exports = { async rewrites() { const b = process.env.BACKEND_URL; return b ? [{ source: '/api/:path*', destination: `${b}/api/:path*` }] : []; } };
+const hidden = ['admin', 'dashboard', 'generate', 'quizzes', 'discover', 'my-music', 'courses', 'materials', 'playlists', 'progress', 'subscription', 'settings', 'onboarding'];
+module.exports = { async headers() { return hidden.map(p => ({ source: `/${p}/:path*`, headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] })); }, async rewrites() { const b = (process.env.BACKEND_URL || 'https://unifymlp-backend.onrender.com').replace(/\/+$/, ''); return [{ source: '/api/:path*', destination: `${b}/api/:path*` }]; } };

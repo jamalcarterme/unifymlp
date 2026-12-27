@@ -13,3 +13,9 @@ body{@apply bg-black text-white;font-family:Figtree,system-ui,sans-serif}
 .wrap{@apply mx-auto max-w-6xl px-5}
 .tile{@apply h-full rounded-2xl border border-black/5 bg-white p-6 text-indigo shadow-lg shadow-indigo/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl}
 .dark-hero{background:radial-gradient(60rem 30rem at 80% 0,rgba(91,20,230,.55),transparent),#0c0730}
+.grid-bg{background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;background-color:#0c0730}
+
+.display{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+.hand{font-family:Caveat,cursive;line-height:36px}
+.hero{background:#2c0f8f}
+.paper{background:linear-gradient(90deg,transparent 40px,#e5484d 40px,#e5484d 42px,transparent 42px),repeating-linear-gradient(#fffdf6 0 35px,#c9d3f5 35px 36px);background-position:0 0,0 20px}

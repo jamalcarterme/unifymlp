@@ -14,5 +14,5 @@ export default function Quizzes() {
       {quiz.questions.map((q: any) => <fieldset key={q.id} className="card"><legend className="font-bold">{q.text}</legend>{q.options ? q.options.map((o: string) => <label key={o} className="block"><input type="radio" name={q.id} value={o} required /> {o}</label>) : <input name={q.id} className="field" required />}</fieldset>)}
       <button className="btn">Submit answers</button></form>}
     {res && <div className="card"><b className="text-2xl">Score: {res.score}%</b><Table rows={res.results ?? []} /></div>}
-    {err && <p role="alert" className="text-red-400">{err}</p>}<State data={past.data} error={past.error} />{past.data && <Table rows={past.data.items ?? []} />}</div>);
+    {err && <p role="alert" className="text-red-700">{err}</p>}<State data={past.data} error={past.error} />{past.data && <Table rows={past.data.items ?? []} />}</div>);
 }

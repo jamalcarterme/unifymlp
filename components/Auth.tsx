@@ -6,6 +6,7 @@ import { Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import Google from './Google';
 import Preview from './Preview';
 import { Reveal } from './Motion';
+import { toast } from './Toast';
 import { api, EP } from '@/lib/api';
 const input = 'w-full rounded-xl border border-indigo/15 bg-white py-3.5 pl-11 pr-11 text-indigo outline-none focus:border-brand focus:ring-4 focus:ring-brand/15';
 function Field({ label, icon, children }: { label: string; icon: React.ReactNode; children: React.ReactNode }) {
@@ -18,12 +19,13 @@ export default function Auth({ mode }: { mode: 'login' | 'register' }) {
     e.preventDefault(); setBusy(true); setErr('');
     try {
       const r = await api(EP[mode], { method: 'POST', body: JSON.stringify(Object.fromEntries(Array.from(new FormData(e.currentTarget).entries()))) });
+      toast(reg ? 'Account created. Welcome to UNIFY MLP.' : 'Logged in successfully.');
       router.push(r.user?.role === 'admin' ? '/admin' : '/dashboard');
-    } catch (x: any) { setErr(x.message); } finally { setBusy(false); }
+    } catch (x: any) { setErr(x.message); toast(x.message, 'error'); } finally { setBusy(false); }
   }
   return (
     <main className="grid min-h-screen bg-white text-indigo lg:grid-cols-2">
-      <aside className="dark-hero grid-bg hidden flex-col justify-between p-12 text-white lg:flex">
+      <aside className="hidden flex-col justify-between border-r bg-canvas p-12 lg:flex">
         <Link href="/" className="flex items-center gap-2 text-xl font-black"><img src="/mark.png" alt="" className="h-12 rounded-xl bg-white p-1" />UNIFY MLP</Link>
         <div><h2 className="mb-8 max-w-md text-4xl font-black">Your notes, ready to play.</h2><Preview /></div>
         <p className="text-mute">Where Learning Meets Music.</p>

@@ -15,6 +15,6 @@ export default function Generate() {
       <select className="field" name="genre">{['Afrobeats', 'Hip hop', 'Pop', 'Gospel', 'R&B'].map(g => <option key={g}>{g}</option>)}</select>
       <select className="field" name="duration"><option value="60">1 minute</option><option value="120">2 minutes</option></select>
       <button className="btn" disabled={busy || running}>Generate song</button></form>}
-    {job && <div className="card" aria-live="polite"><progress className="w-full accent-gold" max={STEPS.length} value={STEPS.indexOf(job.status) + 1} /><p>{String(job.status).replace('_', ' ')}</p>{job.audioUrl && <audio controls src={job.audioUrl} className="w-full" />}</div>}
-    {err && <p role="alert" className="text-red-400">{err}</p>}</div>);
+    {job && <div className="card" aria-live="polite"><progress className="w-full accent-brand" max={STEPS.length} value={STEPS.indexOf(job.status) + 1} /><p>{String(job.status).replace('_', ' ')}</p>{job.audioUrl && <audio controls src={job.audioUrl} className="w-full" />}</div>}
+    {err && <p role="alert" className="text-red-700">{err}</p>}</div>);
 }

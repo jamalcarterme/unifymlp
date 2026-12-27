@@ -1,0 +1,6 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-black text-white;font-family:Figtree,system-ui,sans-serif}
+.btn{@apply inline-flex justify-center rounded-full bg-brand px-7 py-3 font-bold hover:scale-105 transition disabled:opacity-50}
+.ghost{@apply inline-flex justify-center rounded-full border border-neutral-600 px-7 py-3 font-bold hover:border-white}
+.field{@apply w-full rounded-md border border-neutral-600 bg-panel p-3 focus:border-white}
+.card{@apply rounded-lg bg-raise p-5}

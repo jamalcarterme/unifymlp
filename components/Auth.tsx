@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { Reveal } from './Motion';
 import { api, BASE, EP } from '@/lib/api';
 
 export function Google() {
@@ -13,13 +14,14 @@ export default function Auth({ mode }: { mode: 'login' | 'register' }) {
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true); setErr('');
     try {
-      await api(EP[mode], { method: 'POST', body: JSON.stringify(Object.fromEntries(new FormData(e.currentTarget))) });
+      await api(EP[mode], { method: 'POST', body: JSON.stringify(Object.fromEntries(Array.from(new FormData(e.currentTarget).entries()))) });
       router.push(reg ? '/onboarding' : '/dashboard');
     } catch (x: any) { setErr(x.message); } finally { setBusy(false); }
   }
   return (
     <main className="min-h-screen bg-gradient-to-b from-indigo to-black px-5 py-10">
-      <form onSubmit={submit} className="mx-auto max-w-sm space-y-4">
+      <Reveal><form onSubmit={submit} className="mx-auto max-w-sm space-y-4">
+        <img src="/logo.png" alt="UNIFY MLP" className="mx-auto w-64 rounded-xl bg-white p-3" />
         <h1 className="text-center text-4xl font-extrabold">{reg ? 'Sign up to start learning' : 'Log in to UNIFY'}</h1>
         <Google />
         <hr className="border-neutral-700" />
@@ -30,7 +32,7 @@ export default function Auth({ mode }: { mode: 'login' | 'register' }) {
         <button className="btn w-full" disabled={busy}>{busy ? 'Please wait' : reg ? 'Sign up' : 'Log in'}</button>
         <p className="text-center text-mute">{reg ? 'Have an account? ' : 'New here? '}
           <Link className="text-white underline" href={reg ? '/login' : '/register'}>{reg ? 'Log in' : 'Sign up'}</Link></p>
-      </form>
+      </form></Reveal>
     </main>
   );
 }

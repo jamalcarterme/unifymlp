@@ -1,6 +1,12 @@
 @tailwind base;@tailwind components;@tailwind utilities;
+:focus-visible{outline:2px solid #FFC20E;outline-offset:2px}
 body{@apply bg-black text-white;font-family:Figtree,system-ui,sans-serif}
-.btn{@apply inline-flex justify-center rounded-full bg-brand px-7 py-3 font-bold hover:scale-105 transition disabled:opacity-50}
+.btn{@apply inline-flex justify-center rounded-full bg-gold text-indigo px-7 py-3 font-bold hover:scale-105 transition disabled:opacity-50}
 .ghost{@apply inline-flex justify-center rounded-full border border-neutral-600 px-7 py-3 font-bold hover:border-white}
-.field{@apply w-full rounded-md border border-neutral-600 bg-panel p-3 focus:border-white}
+.field{@apply w-full rounded-md border border-neutral-600 bg-panel p-3 focus:border-gold}
 .card{@apply rounded-lg bg-raise p-5}
+.eq{transform-origin:bottom;animation:eq 1.1s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.card{transition:transform .25s,background-color .25s}
+.card:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

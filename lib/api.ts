@@ -1,14 +1,13 @@
-export const BASE = process.env.NEXT_PUBLIC_API_URL ?? '';
-// Fill these from your backend routes. Blank = feature shows "not connected".
 export const EP = {
-  login: '', register: '', google: '', me: '', logout: '',
-  stats: '', materials: '', generate: '', job: '', // job: use :id
+  login: '/api/auth/login', register: '/api/auth/register', google: '/api/auth/google', me: '/api/auth/me', logout: '/api/auth/logout',
+  stats: '/api/public/stats', plans: '/api/billing/plans', checkout: '/api/billing/checkout', verify: '/api/billing/verify',
+  dashboard: '/api/dashboard', materials: '/api/materials', lyrics: '/api/lyrics', generate: '/api/songs', job: '/api/songs/jobs/:id',
+  quizzes: '/api/quizzes', submit: '/api/quizzes/:id/submit', admin: '/api/admin',
 };
 export async function api<T = any>(path: string, init: RequestInit = {}): Promise<T> {
-  if (!path) throw new Error('This feature is not connected to the backend yet.');
-  const json = typeof init.body === 'string';
-  const r = await fetch(BASE + path, { credentials: 'include', ...init, headers: json ? { 'Content-Type': 'application/json' } : undefined });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.message || data.error || `Request failed (${r.status})`);
-  return data;
+  const r = await fetch(path, { credentials: 'include', ...init, headers: typeof init.body === 'string' ? { 'Content-Type': 'application/json' } : undefined }).catch(() => null);
+  const d = await r?.json().catch(() => null);
+  if (!r?.ok || d === null) throw new Error(d?.message || 'The server is not available yet. Please try again later.');
+  return d;
 }
+export const send = (path: string, body: unknown, method = 'POST') => api(path, { method, body: JSON.stringify(body) });

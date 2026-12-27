@@ -20,7 +20,7 @@ export default function Onboarding() {
         <div className="flex justify-center gap-2">{S.map((_, n) => <button key={n} aria-label={`Step ${n + 1}`} onClick={() => set(n)} className={`h-2 rounded-full transition-all ${n === i ? 'w-8 bg-brand' : 'w-2 bg-indigo/20'}`} />)}</div>
         <div className="space-y-3 p-6">
           {i < 2 ? <button className="w-full rounded-xl bg-brand py-3.5 font-bold text-white" onClick={() => set(i + 1)}>Next</button> : <Link className="block rounded-xl bg-brand py-3.5 font-bold text-white" href="/register">Sign up free</Link>}
-          <Google />
+          <Google mode="register" />
           <p className="text-sm">Already have an account? <Link href="/login" className="font-bold text-brand underline">Log in</Link></p>
         </div>
       </div>

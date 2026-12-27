@@ -2,7 +2,7 @@
 JSON. Errors: `{message}`. Session: httpOnly cookie (SameSite=Lax, Secure), sent through the /api rewrite.
 Lists: `{items:[...]}`; songs include `id,title,course,audioUrl,lyrics`.
 
-- POST /api/auth/register {name,email,password}; /login {email,password}; /google {credential} (verify the ID token against your Client ID); /logout
+- POST /api/auth/register {name,email,password}; /login {email,password}; /google {credential,mode:"login"|"register"} (verify the ID token against your Client ID; mode "login" never creates an account and returns 404 {message} if none exists); /logout
 - GET /api/auth/me -> {user:{name,role:"student"|"admin"}}
 - GET /api/public/stats -> {students,universities,songs}
 - GET /api/dashboard -> {name,freeAvailable,credits,plan,recentlyPlayed,recommended,materials,courses,quizResults}

@@ -16,3 +16,4 @@ body{@apply bg-white text-ink;font-family:Figtree,system-ui,sans-serif}
 .hand{font-family:Caveat,cursive;line-height:36px}
 .hero{background:#F6F6FA}
 .paper{background:linear-gradient(90deg,transparent 40px,#e5484d 40px,#e5484d 42px,transparent 42px),repeating-linear-gradient(#fffdf6 0 35px,#c9d3f5 35px 36px);background-position:0 0,0 20px}
+@media (max-width:639px){.btn,.ghost{padding:.625rem 1.125rem;font-size:.9375rem}.tile{padding:1.125rem}}

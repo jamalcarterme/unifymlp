@@ -35,7 +35,7 @@ export default function Auth({ mode }: { mode: 'login' | 'register' }) {
           <Link href="/" className="mb-6 block"><img src="/logo.png" alt="UNIFY MLP home" className="mx-auto w-52" /></Link>
           <h1 className="text-center text-3xl font-black">{reg ? 'Create your account' : 'Welcome back'}</h1>
           <p className="mb-6 mt-1 text-center text-indigo/60">{reg ? 'Your first song is free.' : 'Log in to keep learning.'}</p>
-          <Google />
+          <Google mode={mode} />
           <div className="my-5 flex items-center gap-3 text-sm text-indigo/50"><hr className="flex-1" />or<hr className="flex-1" /></div>
           <form onSubmit={submit} className="space-y-4">
             {reg && <Field label="Full name" icon={<User size={18} />}><input className={input} name="name" autoComplete="name" required /></Field>}

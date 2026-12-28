@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { Activity, Building2, CreditCard, FileText, LayoutDashboard, ListChecks, Music, Receipt, Settings, Users, Wallet } from 'lucide-react';
+import Player from '@/components/Player';
 import Shell, { type Item } from '@/components/Shell';
 import { useState } from 'react';
 import { useGet, State, Table } from '@/components/Data';
@@ -16,5 +17,5 @@ export default function Admin({ params }: { params: { tab?: string[] } }) {
   const tab = params.tab?.[0] ?? 'overview'; const me = useGet(EP.me);
   if (me.error || (me.data && me.data.user?.role !== 'admin')) return <div className="p-8"><p className="mb-4">This area is for administrators only.</p><Link href="/login" className="btn">Go to login</Link></div>;
   if (!me.data) return <p className="p-8 text-mute">Loading your account</p>;
-  return (<Shell items={NAV} name={me.data.user?.name} label="UNIFY admin"><h1 className="mb-6 text-2xl font-extrabold capitalize">{tab}</h1><Panel key={tab} tab={tab} /></Shell>);
+  return (<Shell items={NAV} name={me.data.user?.name} label="UNIFY admin"><h1 className="mb-6 text-2xl font-extrabold capitalize">{tab}</h1><Player /><Panel key={tab} tab={tab} /></Shell>);
 }

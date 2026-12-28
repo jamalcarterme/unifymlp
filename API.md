@@ -20,3 +20,6 @@ Lists: `{items:[...]}`; songs include `id,title,course,audioUrl,lyrics`.
 - GET/PATCH /api/admin/settings -> {settings}
 
 Server-only secrets: Google Client Secret, JWT, Paystack secret, EROQ key, webhook secret. Enforce roles and credits on the server.
+
+- PATCH /api/songs/:id/share {shared}; POST /api/songs/:id/play; GET /api/songs/:id/audio
+- GET/DELETE /api/playlists/:id; POST /api/playlists/:id/songs {songId}; DELETE /api/playlists/:id/songs/:songId

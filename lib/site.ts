@@ -1,1 +1,1 @@
-export const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://unifymlpp.vercel.app';
+export const SITE = 'https://www.unifymlp.name.ng';

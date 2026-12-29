@@ -23,3 +23,5 @@ Server-only secrets: Google Client Secret, JWT, Paystack secret, EROQ key, webho
 
 - PATCH /api/songs/:id/share {shared}; POST /api/songs/:id/play; GET /api/songs/:id/audio
 - GET/DELETE /api/playlists/:id; POST /api/playlists/:id/songs {songId}; DELETE /api/playlists/:id/songs/:songId
+- GET/POST /api/study (multipart files, course, maths); GET/DELETE /api/study/:id; POST /api/study/:id/parts/:n/{heard,quiz,submit}
+- Plans are {id,name,price,songs,minutes}; dashboard adds maxMinutes

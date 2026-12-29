@@ -24,7 +24,7 @@ export default function Shell({ items, name, label, children }: { items: Item[];
       <div className="border-t p-3">{out('w-full')}</div>
     </aside>
     <div className="flex min-w-0 flex-1 flex-col">
-      <header className="flex h-16 shrink-0 items-center gap-3 border-b bg-white px-3 sm:px-6"><button aria-label="Open menu" aria-expanded={open} className="rounded-lg border p-2 lg:hidden" onClick={() => setOpen(true)}><Menu className="h-5 w-5" /></button><p className="min-w-0 flex-1 truncate font-bold">{name || label}</p>{out('')}</header>
+      <header className="flex h-16 shrink-0 items-center gap-3 border-b bg-white px-3 sm:px-6"><button aria-label="Open menu" aria-expanded={open} className="rounded-lg border p-2 lg:hidden" onClick={() => setOpen(true)}><Menu className="h-5 w-5" /></button><p className="min-w-0 flex-1 truncate font-bold">{name || label}</p>{out('!hidden sm:!flex')}</header>
       <main className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-8"><div className="mx-auto max-w-5xl">{children}</div></main>
     </div>
   </div>);

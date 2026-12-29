@@ -28,7 +28,7 @@ function Upload({ done }: { done: (id: string) => void }) {
     <label className="block font-bold">Snap or upload your pages (one chapter is used each time)
       <input className="field mt-2" type="file" multiple accept="image/*,.pdf,.docx,.txt" onChange={e => { const add = Array.from(e.target.files ?? []); e.target.value = ''; set(v => [...v, ...add].slice(0, 20)); }} /></label>
     {!!files.length && <p className="text-sm">{files.length} page file(s) added, in order. <button type="button" className="font-bold text-red-700" onClick={() => set([])}>Clear</button></p>}
-    <input className="field" name="chapter" placeholder="Chapter to use, e.g. Chapter 3 (blank = first chapter)" maxLength={80} />
+    <input className="field" name="chapter" placeholder="Chapter, e.g. 3 (optional)" maxLength={80} />
     <input className="field" name="course" placeholder="Course code, e.g. MTH 101" />
     <label className="flex gap-2 text-sm"><input type="checkbox" name="maths" /> This is a maths course</label>
     <button className="btn" disabled={busy || !files.length}>Make my playlist</button>

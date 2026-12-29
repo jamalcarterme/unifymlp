@@ -40,7 +40,7 @@ export default function Generate() {
   const error = err && <p role="alert" className="text-red-700">{err}</p>;
   return (<div className="max-w-xl space-y-4 pb-24"><h1 className="text-3xl font-extrabold">Turn notes into a song</h1>
     <form className="space-y-3" onSubmit={e => { e.preventDefault(); const body = new FormData(e.currentTarget); setM(''); setL(''); setJob(undefined); run(async () => { const m = await api(EP.materials, { method: 'POST', body }); setM(m.id); await writeLyrics(m.id); }); }}>
-      <input className="field" type="file" name="files" multiple required accept=".pdf,.docx,.txt,.jpg,.jpeg,.png" /><input className="field" name="chapter" placeholder="Chapter to use, e.g. Chapter 3 (blank = first chapter)" maxLength={80} /><input className="field" name="course" placeholder="Course code, e.g. BIO 201" /><button className="btn" disabled={busy || running}>Upload and write lyrics</button></form>
+      <input className="field" type="file" name="files" multiple required accept=".pdf,.docx,.txt,.jpg,.jpeg,.png" /><input className="field" name="chapter" placeholder="Chapter, e.g. 3 (optional)" maxLength={80} /><input className="field" name="course" placeholder="Course code, e.g. BIO 201" /><button className="btn" disabled={busy || running}>Upload and write lyrics</button></form>
     {materialId && !lyrics && !busy && <button className="btn" onClick={() => run(() => writeLyrics(materialId))}>Try writing lyrics again</button>}
     {lyrics && !open && <button className="btn" onClick={() => setOpen(true)}>{running ? 'See song progress' : job?.status === 'completed' ? 'Open your song' : 'Open lyrics'}</button>}
     {!open && error}

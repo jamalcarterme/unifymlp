@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useGet, State, Table } from '@/components/Data';
 import { send, EP } from '@/lib/api';
+import { Question, Results } from '@/components/Quiz';
 export default function Quizzes() {
   const mats = useGet(EP.materials); const past = useGet(EP.quizzes);
   const [quiz, setQ] = useState<any>(); const [res, setR] = useState<any>(); const [err, setErr] = useState(''); const [busy, setBusy] = useState('');
@@ -11,8 +12,8 @@ export default function Quizzes() {
       <select name="materialId" required className="field">{mats.data?.items?.map((m: any) => <option key={m.id} value={m.id}>{m.title}</option>)}</select>
       <select name="difficulty" className="field"><option>easy</option><option>medium</option><option>hard</option></select><button className="btn" disabled={!!busy}>Start quiz</button></form>
     {quiz && !res && <form className="space-y-3" onSubmit={e => { const answers = vals(e); setBusy('Marking your answers'); send(EP.submit.replace(':id', quiz.id), { answers }).then(setR).catch(x => setErr(x.message)).finally(() => setBusy('')); }}>
-      {quiz.questions.map((q: any) => <fieldset key={q.id} className="card"><legend className="font-bold">{q.text}</legend>{q.options ? q.options.map((o: string) => <label key={o} className="block"><input type="radio" name={q.id} value={o} required /> {o}</label>) : <input name={q.id} className="field" required />}</fieldset>)}
+      {quiz.questions.map((q: any, i: number) => <Question key={q.id} q={q} n={i + 1} />)}
       <button className="btn" disabled={!!busy}>Submit answers</button></form>}
-    {res && <div className="card"><b className="text-2xl">Score: {res.score}%</b><Table rows={res.results ?? []} /></div>}
+    {res && <div className="space-y-3"><p className="card text-2xl font-bold">Score: {res.score}%</p><Results results={res.results ?? []} /></div>}
     {err && <p role="alert" className="text-red-700">{err}</p>}<State data={past.data} error={past.error} />{past.data && <Table rows={past.data.items ?? []} />}</div>);
 }

@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useGet, State } from '@/components/Data';
 import { api, send, EP } from '@/lib/api';
+import { Question, Results } from '@/components/Quiz';
 
 // Shrinks phone photos so a whole chapter fits in one upload.
 async function shrink(f: File) {
@@ -65,10 +66,9 @@ function Part({ study, p, max, reload }: { study: any; p: any; max: number; relo
         : <button className="btn" disabled={busy} onClick={() => run(async () => { setR(undefined); setQ(await send(`${base}/quiz`, {})); })}>Take the quiz</button>)}
     </>}
     {quiz && !res && <form className="space-y-3" onSubmit={e => { e.preventDefault(); const answers = Object.fromEntries(Array.from(new FormData(e.currentTarget).entries())); run(async () => { setR(await send(`${base}/submit`, { answers })); setQ(undefined); reload(); }); }}>
-      {quiz.questions.map((q: any) => <fieldset key={q.id} className="card"><legend className="font-bold">{q.text}</legend>{q.options.map((o: string) => <label key={o} className="block"><input type="radio" name={q.id} value={o} required /> {o}</label>)}</fieldset>)}
+      {quiz.questions.map((q: any, i: number) => <Question key={q.id} q={q} n={i + 1} />)}
       <button className="btn" disabled={busy}>Submit answers</button></form>}
-    {res && <div className="card space-y-1"><b className="text-xl">{res.score}%. {res.passed ? 'Passed. The next part is open.' : `You need ${study.pass}%. Listen once more, then try new questions.`}</b>
-      {res.results.map((x: any, i: number) => <p key={i} className="text-sm">{x.correct ? '✓' : '✗'} {x.question}{x.answer && !x.correct ? ` Answer: ${x.answer}. ${x.explanation ?? ''}` : ''}</p>)}</div>}
+    {res && <div className="space-y-3"><p className="card text-xl font-bold">{res.score}%. {res.passed ? 'Passed. The next part is open.' : `You need ${study.pass}%. Read why below, listen once more, then try new questions.`}</p><Results results={res.results} /></div>}
     {err && <p role="alert" className="text-red-700">{err}</p>}
   </div>);
 }

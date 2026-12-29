@@ -19,7 +19,7 @@ export function Page({ children }: { children: React.ReactNode }) {
     <footer className="border-t bg-canvas"><div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-8 sm:grid-cols-4 sm:py-12">
       <div className="col-span-2 sm:col-span-1"><img src="/mark.png" alt="UNIFY MLP" className="h-16 w-auto" /></div>
       {([['Product', L.slice(0, 3)], ['Account', [['Log in', '/login'], ['Sign up', '/register']]], ['Company', [['About', '/about'], ['Terms and conditions', '/terms'], ['Privacy policy', '/privacy']]]] as [string, [string, string][]][]).map(([h, l]) => <div key={h} className="flex flex-col gap-2"><b>{h}</b>{l.map(([t, u]) => <Link key={u} href={u} className="text-mute hover:text-brand">{t}</Link>)}</div>)}
-    </div><p className="pb-6 text-center text-sm text-mute">© {new Date().getFullYear()} UNIFY MLP</p></footer>
+    </div><p className="pb-6 text-center text-sm text-mute">© {new Date().getFullYear()} UNIFY MLP™<br /><a href="https://www.kingpraisewebdesign.name.ng" target="_blank" rel="noopener" className="inline-block py-2 font-semibold underline">Built by Praise Uduogwu, CEO of King Praise Web Design</a></p></footer>
   </>);
 }
 const Sec = ({ title, sub, tone = 'light', children }: { title: string; sub?: string; tone?: 'light' | 'soft' | 'dark'; children: React.ReactNode }) => (

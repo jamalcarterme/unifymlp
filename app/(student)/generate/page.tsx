@@ -32,7 +32,7 @@ function Done({ song }: { song: any }) {
 }
 
 export default function Generate() {
-  const max = useGet(EP.dashboard).data?.maxMinutes; const [materialId, setM] = useState(''); const [lyrics, setL] = useState(''); const [job, setJob] = useState<any>(); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false); const [tick, setTick] = useState(0); const [open, setOpen] = useState(false); const [since, setSince] = useState(0);
+  const dash = useGet(EP.dashboard).data; const max = dash?.maxMinutes; const [materialId, setM] = useState(''); const [lyrics, setL] = useState(''); const [job, setJob] = useState<any>(); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false); const [tick, setTick] = useState(0); const [open, setOpen] = useState(false); const [since, setSince] = useState(0);
   const running = job && !['completed', 'failed'].includes(job.status);
   useEffect(() => { if (!running) return; const t = setTimeout(() => api(EP.job.replace(':id', job.id)).then(j => { setJob(j); setErr(''); if (j.status === 'completed') setOpen(true); }).catch(e => setErr(e.message)).finally(() => setTick(n => n + 1)), 4000); return () => clearTimeout(t); }, [job?.id, running, tick]);
   const run = async (f: () => Promise<void>) => { setBusy(true); setErr(''); try { await f(); } catch (x: any) { setErr(x.message); } finally { setBusy(false); } };
@@ -52,7 +52,7 @@ export default function Generate() {
             {job?.status === 'failed' && <p role="alert" className="text-red-700">The song failed. Your free song or credit was returned.</p>}
             <textarea maxLength={3000} className="field h-48" value={lyrics} onChange={e => setL(e.target.value)} aria-label="Lyrics" />
             <select className="field" name="genre">{['Afrobeats', 'Hip hop', 'Pop', 'Gospel', 'R&B'].map(g => <option key={g}>{g}</option>)}</select>
-            <select className="field" name="duration">{max ? Array.from({ length: max }, (_, i) => <option key={i} value={(i + 1) * 60}>{i + 1} minute{i ? 's' : ''}</option>) : <><option value="60">1 minute (free song or 1 credit)</option><option value="120">2 minutes (2 credits)</option></>}</select>
+            <select className="field" name="duration">{dash?.hidePlans ? <option value="60">1 minute (free song)</option> : max ? Array.from({ length: max }, (_, i) => <option key={i} value={(i + 1) * 60}>{i + 1} minute{i ? 's' : ''}</option>) : <><option value="60">1 minute (free song or 1 credit)</option><option value="120">2 minutes (2 credits)</option></>}</select>
             <button className="btn w-full" disabled={busy}>Generate song</button></form>}
         {error}
       </div></div>}
